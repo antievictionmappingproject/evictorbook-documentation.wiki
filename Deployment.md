@@ -1,4 +1,4 @@
-## Deployment Setup Guide
+## AWS Deployment Setup Guide
 
 1. Launch an EC2 instance running Ubuntu (e.g. Ubuntu 18.04)
 
