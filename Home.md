@@ -8,6 +8,8 @@ TODO: migrate the documents below to the Wiki itself
 
 NOTE: here's how to link to [another page in the wiki](setup#troubleshooting)
 
+![alt text](_images/aemp_logo.png "AEMP Logo")
+
 Please see
 [The Evictorbook Developer's Guide](https://docs.google.com/document/d/1NnJ_Yd_Av8S2bFs5MceeA73BXmx0Ebvy_hJ4xNJI1IA/edit#heading=h.7gbjrtcbk8kv)
 for an in-depth introduction to the project.
