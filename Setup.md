@@ -1,7 +1,5 @@
 # Guide
 
-## Evictorbook Setup
-
 This guide summarizes the steps needed to build and run `Evictorbook` from
 source code, with steps for troubleshooting common problems.
 
@@ -10,7 +8,7 @@ You most likely want to be working off of the staging branch. Building the
 production branch immediately followed by the staging branch can cause problems
 with your dev environment - it's best to avoid it!**
 
-### Dev Environment
+## Dev Environment
 
 1. Download or clone the repository:
    `https://github.com/antievictionmappingproject/Evictorbook.git`
@@ -62,7 +60,7 @@ with your dev environment - it's best to avoid it!**
    delete the _neo4j-import-done.flag_ file in the <u>load_data</u> folder
    and delete all other content within <u>load_data</u>
 
-### Using Test Database
+## Using Test Database
 
 In either the Development Environment or Production environment set-ups, you can
 optionally specify a Neo4j endpoint for use in testing experimental API queries.
