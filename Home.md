@@ -9,7 +9,7 @@ TODO: migrate the documents below to the Wiki itself
 NOTE: here's how to link to [another page in the wiki](setup#troubleshooting)
 
 Here's a sample image:
-![alt text](_images/aemp_logo.png "AEMP Logo"){width=200}
+![alt text](_images/aemp_logo.png "AEMP Logo" =250x)
 Images need to be pushed to the wiki via git: 
 Here's the repo: https://github.com/antievictionmappingproject/evictorbook-documentation.wiki.git
 Images are in the _images folder (the underscore prevents it from showing up in the Wiki)
