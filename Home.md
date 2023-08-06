@@ -11,9 +11,12 @@ Links are fairly straightforward:
 
 here's how to link to [another page in the wiki](setup#troubleshooting)
 
-Images take a bit more effort since they need to be hosted on the wiki. Here's how to do it: 
+Images take a bit more effort since they need to be hosted on the wiki. 
+Here's how to do it:  
 Clone the wiki locally: git clone https://github.com/antievictionmappingproject/evictorbook-documentation.wiki.git
-Add images to the _images folder in the local copy of the wiki repo Commit changes and push the commit with images to the master branch for the wiki
+
+Add images to the _images folder in the local copy of the wiki repo. 
+ Commit changes and push the commit with images to the master branch for the wiki. 
 Add a link to an image like this:
 
 <img src="_images/aemp_logo.png" width="200">
