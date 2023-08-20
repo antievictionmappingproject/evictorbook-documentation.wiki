@@ -40,7 +40,7 @@ We have an Amazon Machine Image (AMI) and an associated launch template that can
 
 1. Install Docker (Linux)
    ```
-   sudo apt-get -y install docker-engine
+   sudo apt-get -y install docker-engine jq awscli
    sudo usermod -aG docker $USER
    sudo reboot
    ```
