@@ -96,15 +96,9 @@ unset DB_ENDPOINT_TEST
 
   `Run these commands verbatim in the command line, while in the root project directory:`
 
-      The UI or frontend container (ui):
+      1. docker-compose run --no-deps app npm install
+      1. docker container restart app
 
-      1. docker-compose run --no-deps ui npm install
-      1. docker container restart ui
-
-      The API or backend container (api):
-
-      1. docker-compose run --no-deps api npm install
-      1. docker container restart api
 
 1. If you encounter a `java.lang.RuntimeException` during start-up on the
    `neo4j_dev_db` container, you likely need to run:
