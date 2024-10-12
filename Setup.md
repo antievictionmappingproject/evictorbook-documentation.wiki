@@ -96,14 +96,14 @@ unset DB_ENDPOINT_TEST
 
   `Run these commands verbatim in the command line, while in the root project directory:`
 
-      1. docker-compose run --no-deps app npm install
+      1. docker compose run --no-deps app npm install
       2. docker container restart app
 
 1. If you encounter a `java.lang.RuntimeException` during start-up on the
    `neo4j_dev_db` container, you likely need to run:
 
-   1. `docker-compose down`
-   1. `docker-compose up`
+   1. `docker compose down`
+   1. `docker compose up`
 
 1. If you get a Proxy error while the site is running, one thing you can try is:
 
@@ -126,8 +126,8 @@ unset DB_ENDPOINT_TEST
 
       This rebuilds containers and thus the working state for the app. This is sufficient for most problems.
 
-      1. `docker-compose down`
-      1. `docker-compose up`
+      1. `docker compose down`
+      1. `docker compose up`
 
    1. Total Docker Reset
 
@@ -154,7 +154,7 @@ unset DB_ENDPOINT_TEST
 
       1. Delete "load_data/neo4j-import-done.flag" and any other files in
          "load_data" and "neo4j_data" if they exist in the repo
-      1. `docker-compose up`
+      1. `docker compose up`
 
       If a total reset does not resolve the problem then it is likely to be a code problem and the git branch may need to be restored to match origin. Be sure to switch to the 'staging' branch before running `docker-compose up`
 
