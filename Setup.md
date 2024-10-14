@@ -36,13 +36,10 @@ Running `NPM install` in a terminal will `NOT` work since docker stores npm modu
 docker compose run --no-deps app npm install
 docker container restart app
 ```
-
 ## Proxy Error
 If you get a Proxy error while the site is running, you can try running `docker container restart app`. * Note: the cause of this error can be upstream in the api container or in the database as well, so restarting the UI container will only work if the other containers are healthy.*
-
 ## Last-Resort Options
 If Docker isn't working and the problem or error isn't listed above, try the following:
-
 ### Docker Container Reset
 This rebuilds containers and thus the working state for the app. This is sufficient for most problems.
 
@@ -50,7 +47,6 @@ This rebuilds containers and thus the working state for the app. This is suffici
 docker compose down
 docker compose up
 ```
-
 ### Total Docker Reset
 Removes and rebuilds everything docker-related. This takes a while since images will need to be downloaded again. Usually only needed when changes have been made to a Dockerfile.
 
