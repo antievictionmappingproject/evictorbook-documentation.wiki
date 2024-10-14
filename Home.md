@@ -11,7 +11,7 @@ See also
 
 ## Contributing to the Wiki
 
-**IMPORTANT**: We want all of the links and images on this Wiki to be relative links, both since we'll be migrating it to a different URL and so that nothing breaks when the open source community forks it. Here's how to do so:
+**IMPORTANT**: We want all of the links and images on this Wiki to be relative links, both since we'll be migrating it to a different URL and so that nothing breaks when the open source community forks it. Here's how to do so.
 
 **Links**: Links are fairly straightforward, here's an example: `[another page in the wiki](setup#troubleshooting)` which renders in Markdown as [another page in the wiki](setup#troubleshooting).
 
