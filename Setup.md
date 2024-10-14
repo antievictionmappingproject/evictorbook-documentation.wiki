@@ -1,95 +1,33 @@
 # Guide
 
-This guide summarizes the steps needed to build and run `Evictorbook` from
+This guide summarizes the steps needed to build and run the Evictorbook app locally from
 source code, with steps for troubleshooting common problems.
-
-**Note: Double check which branch you're on when you're first getting set up.
-You most likely want to be working off of the staging branch. Building the
-production branch immediately followed by the staging branch can cause problems
-with your dev environment - it's best to avoid it!**
 
 ## Dev Environment
 
-1. Download or clone the repository:
-   `https://github.com/antievictionmappingproject/Evictorbook.git`
+1. **Install requirements**: We use a Docker containerized set-up to ensure that all developers have similar set-ups. If you haven't used these tools before, check out the overviews [here](https://docs.docker.com/guides/get-started/) for Docker, and [here](https://docs.docker.com/compose/) for Docker Compose. The minimal tools you'll need are:
+- [Docker](https://docs.docker.com/install/) (version >= 20.10.0)
+- [Docker Compose](https://docs.docker.com/compose/install/) (version >= 2.0.0)
+- Git
 
-1. Switch to the `STAGING` branch (IMPORTANT) <br/><br/> The `STAGING` branch is
-   the `correct branch` to work from for anyone new to the project Building the
-   production branch immediately followed by the staging branch
-   `can cause problems` with your dev environment <br/><br/>
-1. Install Docker
+2. **Clone repo**: Download or clone the repository using `git clone https://github.com/antievictionmappingproject/Evictorbook.git`. Make sure you are on the `main` branch before continuing
 
-   Setup in Linux:
-
-   ```
-   sudo apt-get -y install docker-engine
-   sudo usermod -aG docker $USER
-   sudo reboot
-   ```
-
-   For other operating systems, please refer to the appropriate
-   [Docker setup guide](https://docs.docker.com/get-docker/).
-
-1. First, ensure that you have an AWS IAM role with access to the AEMP S3
-   bucket. In the root directory, create a `.env` file with your AWS
-   credentials, using the following:
+3. **Set access keys**: If you haven't been shared your access keys yet, ask someone on #evictorbook-app in Slack for an AWS IAM role with access to the AEMP S3 bucket. In the root directory, create a `.env` file with your AWS credentials, using the following:
 
    ```
    AWS_ACCESS_KEY_ID=YOUR_ACCESS_KEY
    AWS_SECRET_ACCESS_KEY=YOUR_SECRET_ACCESS_KEY
    ```
 
-   At your discretion, you may choose to set the DB_SIZE
-   variable to "full" if you would like to download the full
-   neo4j database. Otherwise, a test database much smaller in
-   size will be downloaded.
+4. **Spin up the app**. Run `docker compose up`, which will launch 2 containers: an `app` container and a `postgis` container. *It is normal for this step to take several minutes*. Once this completes, the app should be available at `localhost:3000` in a browser.
 
-1. Run the default Docker-Compose script. This will launch 3 containers: the UI,
-   the api server, and a local Neo4j database for testing and development.
-
-   ```
-   docker-compose up
-   ```
-
-   `It is normal for this step to take several minutes`
-
-   Once this completes, the app is available at `localhost:3000`, the Neo4J
-   browser at `localhost:7474`, and the REST API at `localhost:4000/api`.
-
-   For edits, tear downs, or re-builds `docker-compose down -V` and manually
-   delete the _neo4j-import-done.flag_ file in the <u>load_data</u> folder
-   and delete all other content within <u>load_data</u>
-
-## Using Test Database
-
-In either the Development Environment or Production environment set-ups, you can
-optionally specify a Neo4j endpoint for use in testing experimental API queries.
-
-The main use case for this is during transitions between database verions -- the
-test database can be run on a remote EC2, and then in both local development and
-in the staging environment, the test queries will be run against the new
-database. Test queries should be integrated as the default queries before being
-pushed to the production instance, however.
-
-To enable this, comment in the `NEO4J_URI_TEST` docker flag and export the test
-Neo4j endpoint as the environment variable `DB_ENDPOINT_TEST`. Be sure it
-references a current neo4j instance. E.g.
-
-```
-export DB_ENDPOINT_TEST=ec2-01-234-56-789.us-west-2.compute.amazonaws.com
-```
-
-To disable using the test database, unset the environment variable.
-
-```
-unset DB_ENDPOINT_TEST
-```
+5. For edits, tear downs, or re-builds, run `docker compose down -V` and re-run `docker compose up`
 
 # Troubleshooting
 
 1. Missing Dependencies
 
-- You may get a build-time error about missing depencencies occassionally
+- You may get a build-time error about missing dependencies occasionally
 - This is normal when pulling down or switching to a branch that has new NPM
   dependencies that are not installed locally
 - Running `NPM install` in a terminal will `NOT` work since docker stores npm modules in a special volume outside of the code repository and special commands are required to update it.
@@ -99,26 +37,11 @@ unset DB_ENDPOINT_TEST
       1. docker compose run --no-deps app npm install
       2. docker container restart app
 
-1. If you encounter a `java.lang.RuntimeException` during start-up on the
-   `neo4j_dev_db` container, you likely need to run:
-
-   1. `docker compose down`
-   1. `docker compose up`
-
 1. If you get a Proxy error while the site is running, one thing you can try is:
 
    1. `docker container restart app`
 
    * Note: the cause of this error can be upstream in the api container or in the database as well, so restarting the UI container will only work if the other containers are healthy.
-
-1. **The infinite startup crash loop**
-
-   See "Updating Dependencies" above. If all else fails, you _can_ nuke Docker
-   by peforming a Docker Container Reset below.
-
-   The infinite loop can also be caused by insufficient memory where Neo4j is unable to get enough memory to start up, so it crashes and Docker keeps trying to start it up again. An 8GB machine should be able to run this project and a few browser tabs but not a great deal more. Try to run the `docker-compose up` command with as little running on the machine as possible.
-
-   Follow the instructions under "Total Docker Reset" in the next step.
 
 1. The nuclear options. Docker isn't working and the problem or error isn't listed above
 
