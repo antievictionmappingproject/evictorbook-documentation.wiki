@@ -30,7 +30,7 @@ Here are some common issues and ways to troubleshoot. **If you still need help, 
 ## Missing Dependencies
 You may get a build-time error about missing dependencies occasionally. This is normal when pulling down or switching to a branch that has new NPM dependencies that are not installed locally.
 
-Running `NPM install` in a terminal will `NOT` work since docker stores npm modules in a special volume outside of the code repository and special commands are required to update it. Instead, run these commands in the command line, while in the root project directory:
+Running `NPM install` in a terminal will **NOT** work since docker stores npm modules in a special volume outside of the code repository and special commands are required to update it. Instead, run these commands in the command line, while in the root project directory:
 
 ```
 docker compose run --no-deps app npm install
@@ -38,8 +38,10 @@ docker container restart app
 ```
 ## Proxy Error
 If you get a Proxy error while the site is running, you can try running `docker container restart app`. * Note: the cause of this error can be upstream in the api container or in the database as well, so restarting the UI container will only work if the other containers are healthy.*
+
 ## Last-Resort Options
 If Docker isn't working and the problem or error isn't listed above, try the following:
+
 ### Docker Container Reset
 This rebuilds containers and thus the working state for the app. This is sufficient for most problems.
 
@@ -47,6 +49,7 @@ This rebuilds containers and thus the working state for the app. This is suffici
 docker compose down
 docker compose up
 ```
+
 ### Total Docker Reset
 Removes and rebuilds everything docker-related. This takes a while since images will need to be downloaded again. Usually only needed when changes have been made to a Dockerfile.
 
