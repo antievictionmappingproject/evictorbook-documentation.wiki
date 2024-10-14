@@ -41,21 +41,23 @@ If you get a Proxy error while the site is running, you can try running `docker 
 ## Last-Resort Options
 If Docker isn't working and the problem or error isn't listed above, try the following:
 
-- Docker Container Reset: This rebuilds containers and thus the working state for the app. This is sufficient for most problems.
+### Docker Container Reset
+This rebuilds containers and thus the working state for the app. This is sufficient for most problems.
 
 ```
 docker compose down
 docker compose up
 ```
 
-- Total Docker Reset: Removes and rebuilds everything docker-related. This takes a while since images will need to be downloaded again. Usually only needed when changes have been made to a Dockerfile.
+### Total Docker Reset
+Removes and rebuilds everything docker-related. This takes a while since images will need to be downloaded again. Usually only needed when changes have been made to a Dockerfile.
 
-Option 1:
+*Option 1*:
 - Ensure that you are on the correct branch (ie, staging)
 - Run `npm run wipe` from the evictorbook repo root folder
 - Run `docker compose up`
 
-Option 2 (the classic option):
+*Option 2* (the classic option):
 - Run `docker-compose down`
 - Clear out Docker, either 1) in Docker Desktop manually delete the Evictorbook containers, images, and volumes, or 2) run `docker system prune -af --volumes` (this will remove *everything* in Docker, so use with caution).
 
