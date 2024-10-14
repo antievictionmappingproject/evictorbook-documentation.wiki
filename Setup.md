@@ -25,6 +25,8 @@ source code, with steps for troubleshooting common problems.
 
 # Troubleshooting
 
+Here are some common issues and ways to troubleshoot. **If you still need help, feel free to post on Anti-Eviction Mapping Project Slack in #evictorbook-app - someone is usually around to help!**
+
 ## Missing Dependencies
 You may get a build-time error about missing dependencies occasionally. This is normal when pulling down or switching to a branch that has new NPM dependencies that are not installed locally.
 
@@ -52,17 +54,15 @@ docker compose up
 ### Total Docker Reset
 Removes and rebuilds everything docker-related. This takes a while since images will need to be downloaded again. Usually only needed when changes have been made to a Dockerfile.
 
-*Option 1*:
+**Option 1**:
 - Ensure that you are on the correct branch (ie, staging)
 - Run `npm run wipe` from the evictorbook repo root folder
 - Run `docker compose up`
 
-*Option 2* (the classic option):
+**Option 2** (the classic option):
 - Run `docker-compose down`
 - Clear out Docker, either 1) in Docker Desktop manually delete the Evictorbook containers, images, and volumes, or 2) run `docker system prune -af --volumes` (this will remove *everything* in Docker, so use with caution).
 
 Finally, run `docker compose up`
 
 If a total reset does not resolve the problem then it is likely to be a code problem and the git branch may need to be restored to match origin.
-
-**If you still need help, feel free to post on Anti-Eviction Mapping Project Slack in #evictorbook-app - someone is usually around to help!**
