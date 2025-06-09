@@ -1,6 +1,21 @@
 # Overview
 
+Automations are set-up to deploy the app to either a **staging** (for testing) or a **production** instance that serves [www.evictorbook.com](www.evictorbook.com). Both are triggered through GitHub Actions. To do so,
+
+1. Navigate to the [Actions tab](https://github.com/antievictionmappingproject/evictorbook/actions) on the evictorbook repository
+2. On the left side, click the "CD" button, then select the branch you want to deploy under the "Run workflow" dropdown.
+
+* If you select the `main` branch, the app will be deployed to the **production** instance. _Do this with caution!_
+* If you select any other branch, the app will be deployed to the **staging** instance.
+
+3. To see your changes:
+* **Production**: You will see your changes on [www.evictorbook.com](www.evictorbook.com)
+* **Staging**: Go to the EC2 page for the us-west-2 region [here](https://us-west-2.console.aws.amazon.com/ec2/home?region=us-west-2#Instances:v=3), and click the Instance ID for the `ebook_staging` instance. Open the URL under the "Public DNS" section
+
 # Debugging
+
+There are a variety of ways a deployment can fail. Here are some places to start:
+* GitHub Actions: 
 
 # Technical Set-Up
 
