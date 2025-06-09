@@ -1,6 +1,6 @@
 # Overview
 
-Automations are set-up to deploy the app to either a **staging** (for testing) or a **production** instance that serves [www.evictorbook.com](www.evictorbook.com). Both are triggered through GitHub Actions. To do so,
+Automations are set-up to deploy the app to either a **staging** (for testing) or a **production** instance (that serves [www.evictorbook.com](www.evictorbook.com)). Both are triggered through GitHub Actions. To do so,
 
 1. Navigate to the [Actions tab](https://github.com/antievictionmappingproject/evictorbook/actions) on the evictorbook repository
 2. On the left side, click the "CD" button, then select the branch you want to deploy under the "Run workflow" dropdown.
