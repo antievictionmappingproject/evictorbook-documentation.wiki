@@ -1,6 +1,10 @@
-# AWS Deployment Setup Guide
+# Deploying the App
 
 ## Overview
+
+## Debugging
+
+## Technical Set-Up
 
 We trigger deployments from Github Actions, configured in the script `.github/workflows/cd.yaml`. 
 Once triggered, a state of the repository is saved as a deploy on AWS S3, and an AWS CodeDeploy 
@@ -16,7 +20,7 @@ are ephemeral. Through this configuration, we can deploy new versions of Evictor
 without downtime for the user, are safe from downtime or stressful bugfixing sessions in case the deployment fails, 
 and can avoid limits to certificate renewal (explained more below).
 
-## Steps to replicate the blue-green deployment
+### Steps to replicate the blue-green deployment
 
 1. Create an AMI that includes Docker and the CodeDeploy agent, a launch template from that AMI, and an auto-scaling group from that launch template. These will be used by CodeDeploy to automatically deploy instances.
     - The launch template should allow traffic on port 80 and give permissions to the IAM user that CodeDeploy runs on. 
@@ -27,7 +31,7 @@ and can avoid limits to certificate renewal (explained more below).
 1. Create an application and deployment group on CodeDeploy. If using our Github Actions and `start.sh` scripts, the deployment group name should be "ebook-lb". The deployment group should be set to a blue-green deployment, the target group set to the HTTP target group you created above, and the auto-scaling group you created above should be specified as well.
     - We recommend setting the "blue" instance termination delay to 5 minutes or shorter instead of the default of 1 hour; otherwise both the new successful instance and the old, non-functional instance will remain running at the same time.
 
-## Launching an instance to deploy the application
+### Launching an instance to deploy the application
 
 We have an Amazon Machine Image (AMI) and an associated launch template that can automate many of the steps below.
 
@@ -61,11 +65,11 @@ We have an Amazon Machine Image (AMI) and an associated launch template that can
    docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
    ```
 
-# Deployment Scripts Overview
+### Deployment Scripts Overview
 
 AWS runs these scripts when a deployment is triggered. The main job of these scripts is to run docker-compose to create the staging or production environment from scratch. 
 
-## Nginx Configuration Guide
+#### Nginx Configuration Guide
 
 Nginx is web server software that receives and responds to HTTP/HTTPS requests.
 
@@ -81,7 +85,7 @@ The nginx proxy does the following:
 - forwards data compression added either by UI's nginx or API's Express
 - adds Cache-
 
-### SSL Cert Overview
+#### SSL Cert Overview
 
 The SSL cert files need to exist at the location where nginx looks for them when it starts up, and as long as the cert is valid the site will use SSL.
 Letsencrypt is a free certificate authority that issues SSL certs, and those certs enable HTTPS and prevent browsers from showing a warning screen.
