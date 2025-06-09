@@ -21,7 +21,11 @@ There are a variety of ways a deployment can fail. Here are some places to look 
 **CodeDeploy**: If the GitHub Action succeeded, check out the CodeDeploy logs in AWS [here](https://us-west-2.console.aws.amazon.com/codesuite/codedeploy/deployments?region=us-west-2). Click into the Deployment, then "View events" to see if it passed all of the deployment steps. You can read limited logs and errors from the console.
 
 **On the EC2 Server**: If the CodeDeploy succeeeded, or if you need more information to continue debugging, try remoting into the server. 
-* Go to the AWS EC2 page for the us-west-2 region [here](https://us-west-2.console.aws.amazon.com/ec2/home?region=us-west-2#Instances:v=3), and click the Instance ID for the `ebook_staging` instance.
+* Go to the AWS EC2 page for the us-west-2 region [here](https://us-west-2.console.aws.amazon.com/ec2/home?region=us-west-2#Instances:v=3), and click the Instance ID for the `ebook_staging` instance. Copy the Public IPv4 address.
+* If you don't have the .pem key yet to log into AEMP servers, contact an AEMP team member for them to send
+* Use your favorite utility to log into the server. For example on linux, it would be `ssh -i ebook_key.pem ubuntu@[IP ADDRESS]`
+* Try checking the docker containers to make sure they're running (e.g. using `docker ps`) and check out the container logs (e.g. using `docker logs app`)
+* Try checking out the CodeDeploy logs using the instructions [here](https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-view-logs.html)
 
 # Technical Set-Up
 
