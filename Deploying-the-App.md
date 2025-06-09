@@ -15,10 +15,13 @@ Automations are set-up to deploy the app to either a **staging** (for testing) o
 # Debugging
 
 There are a variety of ways a deployment can fail. Here are some places to look to figure out what went wrong:
-* **GitHub Actions**: Check out the workflow run you triggered and see if it succeeded [here](https://github.com/antievictionmappingproject/evictorbook/actions/workflows/cd.yaml). If not, click to see the logs.
-* **CodeDeploy**: If the GitHub Action succeeded, check out the CodeDeploy logs in AWS [here](https://us-west-2.console.aws.amazon.com/codesuite/codedeploy/deployments?region=us-west-2). Click into the Deployment, then "View events" to see if it passed all of the deployment steps. You can read limited logs and errors from the console.
-* **On the EC2 Server**: If the CodeDeploy succeeeded, or if you need more information to continue debugging, try remoting into the server. 
-> * Go to the AWS EC2 page for the us-west-2 region [here](https://us-west-2.console.aws.amazon.com/ec2/home?region=us-west-2#Instances:v=3), and click the Instance ID for the `ebook_staging` instance.
+
+**GitHub Actions**: Check out the workflow run you triggered and see if it succeeded [here](https://github.com/antievictionmappingproject/evictorbook/actions/workflows/cd.yaml). If not, click to see the logs.
+
+**CodeDeploy**: If the GitHub Action succeeded, check out the CodeDeploy logs in AWS [here](https://us-west-2.console.aws.amazon.com/codesuite/codedeploy/deployments?region=us-west-2). Click into the Deployment, then "View events" to see if it passed all of the deployment steps. You can read limited logs and errors from the console.
+
+**On the EC2 Server**: If the CodeDeploy succeeeded, or if you need more information to continue debugging, try remoting into the server. 
+* Go to the AWS EC2 page for the us-west-2 region [here](https://us-west-2.console.aws.amazon.com/ec2/home?region=us-west-2#Instances:v=3), and click the Instance ID for the `ebook_staging` instance.
 
 # Technical Set-Up
 
